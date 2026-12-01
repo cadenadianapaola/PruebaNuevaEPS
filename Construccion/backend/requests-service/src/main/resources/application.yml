@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: requests-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5434/appdb}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD}
+  jpa:
+    generate-ddl: false
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: requests
+  flyway:
+    schemas: requests
+    default-schema: requests
+
+server:
+  port: ${SERVER_PORT:8082}
+
+app:
+  security:
+    jwt:
+      secret: ${JWT_SECRET}
+  cors:
+    allowed-origin: ${CORS_ALLOWED_ORIGIN:http://localhost:4200}

@@ -1,0 +1,31 @@
+<nav class="navbar navbar-expand navbar-dark bg-primary">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/">{{ 'COMMON.APP_NAME' | translate }}</a>
+
+    <ul class="navbar-nav me-auto">
+      @if (isAuthenticated()) {
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            routerLink="/solicitudes"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+          >
+            {{ 'REQUESTS.NAV.LIST' | translate }}
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/solicitudes/nueva" routerLinkActive="active">
+            {{ 'REQUESTS.NAV.CREATE' | translate }}
+          </a>
+        </li>
+      }
+    </ul>
+
+    @if (isAuthenticated()) {
+      <button type="button" class="btn btn-outline-light btn-sm" (click)="logout()">
+        {{ 'AUTH.LOGOUT' | translate }}
+      </button>
+    }
+  </div>
+</nav>

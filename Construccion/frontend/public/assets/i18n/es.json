@@ -1,0 +1,109 @@
+{
+  "COMMON": {
+    "APP_NAME": "Solicitudes de Medicamentos",
+    "LOADING": "Cargando…",
+    "RETRY": "Reintentar",
+    "NOT_APPLICABLE": "No aplica",
+    "PAGINATION": {
+      "PREVIOUS": "Anterior",
+      "NEXT": "Siguiente"
+    }
+  },
+  "AUTH": {
+    "LOGOUT": "Cerrar sesión",
+    "FIELDS": {
+      "NAME": "Nombre completo",
+      "EMAIL": "Correo electrónico",
+      "PASSWORD": "Contraseña"
+    },
+    "LOGIN": {
+      "TITLE": "Iniciar sesión",
+      "SUBMIT": "Ingresar",
+      "NO_ACCOUNT": "¿Aún no tienes cuenta?",
+      "GO_REGISTER": "Regístrate",
+      "REGISTERED_SUCCESS": "Tu cuenta fue creada correctamente. Ahora puedes iniciar sesión."
+    },
+    "REGISTER": {
+      "TITLE": "Crear cuenta",
+      "SUBMIT": "Registrarme",
+      "HAVE_ACCOUNT": "¿Ya tienes una cuenta?",
+      "GO_LOGIN": "Inicia sesión",
+      "PASSWORD_HINT": "Entre 8 y 72 caracteres, con al menos una letra y un número."
+    }
+  },
+  "REQUESTS": {
+    "NAV": { "LIST": "Mis solicitudes", "CREATE": "Nueva solicitud" },
+    "TYPE": { "POS": "POS", "NO_POS": "NO POS" },
+    "STATUS": { "RADICADA": "Radicada" },
+    "LIST": {
+      "TITLE": "Mis solicitudes",
+      "NEW": "Nueva solicitud",
+      "CREATED_SUCCESS": "Tu solicitud fue radicada correctamente.",
+      "EMPTY": "Aún no has radicado solicitudes.",
+      "PAGE_SIZE": "Solicitudes por página",
+      "PAGINATION_LABEL": "Paginación de solicitudes",
+      "COLUMNS": {
+        "ID": "N.°",
+        "MEDICATION": "Medicamento",
+        "TYPE": "Tipo",
+        "STATUS": "Estado",
+        "DATE": "Fecha",
+        "NON_POS_DATA": "Datos NO POS"
+      },
+      "NON_POS": {
+        "ORDER": "Orden",
+        "ADDRESS": "Dirección",
+        "PHONE": "Teléfono",
+        "EMAIL": "Correo"
+      }
+    },
+    "CREATE": {
+      "TITLE": "Nueva solicitud",
+      "SUBMIT": "Radicar solicitud",
+      "SUBMITTING": "Enviando…",
+      "CANCEL": "Cancelar",
+      "NO_MEDICATIONS": "No hay medicamentos disponibles en este momento.",
+      "NON_POS_NOTICE": "Este medicamento es NO POS: debes completar los datos adicionales.",
+      "NON_POS_SECTION": "Datos adicionales NO POS",
+      "FIELDS": {
+        "MEDICATION": "Medicamento",
+        "MEDICATION_PLACEHOLDER": "Selecciona un medicamento",
+        "ORDER_NUMBER": "Número de orden",
+        "ADDRESS": "Dirección",
+        "PHONE": "Teléfono",
+        "EMAIL": "Correo electrónico de contacto"
+      }
+    }
+  },
+  "VALIDATION": {
+    "REQUIRED": "Este campo es obligatorio.",
+    "EMAIL": "Ingresa un correo electrónico válido.",
+    "MAX_LENGTH": "Máximo {{requiredLength}} caracteres.",
+    "MIN_LENGTH": "Mínimo {{requiredLength}} caracteres.",
+    "PASSWORD_STRENGTH": "La contraseña debe incluir al menos una letra y un número.",
+    "DIGITS_ONLY": "Ingresa solo números."
+  },
+  "ERRORS": {
+    "AUTH_EMAIL_ALREADY_REGISTERED": "Ya existe una cuenta con ese correo electrónico.",
+    "AUTH_INVALID_CREDENTIALS": "Correo o contraseña incorrectos.",
+    "AUTH_TOKEN_MISSING": "Debes iniciar sesión para continuar.",
+    "AUTH_TOKEN_INVALID": "Tu sesión no es válida. Inicia sesión nuevamente.",
+    "AUTH_TOKEN_EXPIRED": "Tu sesión expiró. Inicia sesión nuevamente.",
+    "FORBIDDEN": "No tienes permisos para realizar esta acción.",
+    "MEDICATION_NOT_FOUND": "El medicamento seleccionado no existe o no está disponible.",
+    "REQUEST_NON_POS_DATA_REQUIRED": "Para un medicamento NO POS debes completar los datos adicionales.",
+    "VALIDATION_ERROR": "Revisa los datos ingresados.",
+    "MALFORMED_REQUEST": "La solicitud enviada no es válida.",
+    "METHOD_NOT_ALLOWED": "Operación no permitida.",
+    "RESOURCE_NOT_FOUND": "No se encontró el recurso solicitado.",
+    "INTERNAL_ERROR": "Ocurrió un error inesperado. Intenta nuevamente más tarde.",
+    "NETWORK_ERROR": "No fue posible conectar con el servidor. Verifica tu conexión.",
+    "UNKNOWN": "Ocurrió un error desconocido."
+  },
+  "FIELD_ERRORS": {
+    "FIELD_REQUIRED": "Este campo es obligatorio.",
+    "FIELD_INVALID_EMAIL": "Ingresa un correo electrónico válido.",
+    "FIELD_INVALID_SIZE": "La longitud del valor no es válida.",
+    "FIELD_INVALID_FORMAT": "El formato del valor no es válido."
+  }
+}

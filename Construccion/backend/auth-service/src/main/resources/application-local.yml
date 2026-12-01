@@ -1,0 +1,9 @@
+# Development-only values (local Docker container postgres-dev). Never use in shared environments.
+spring:
+  datasource:
+    password: postgres
+
+app:
+  security:
+    jwt:
+      secret: dev-only-secret-change-me-at-least-32-bytes-long

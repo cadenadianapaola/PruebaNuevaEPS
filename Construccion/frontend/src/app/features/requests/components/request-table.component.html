@@ -1,0 +1,53 @@
+<div class="table-responsive">
+  <table class="table table-striped table-hover align-middle mb-0">
+    <thead>
+      <tr>
+        <th scope="col">{{ 'REQUESTS.LIST.COLUMNS.ID' | translate }}</th>
+        <th scope="col">{{ 'REQUESTS.LIST.COLUMNS.MEDICATION' | translate }}</th>
+        <th scope="col">{{ 'REQUESTS.LIST.COLUMNS.TYPE' | translate }}</th>
+        <th scope="col">{{ 'REQUESTS.LIST.COLUMNS.STATUS' | translate }}</th>
+        <th scope="col">{{ 'REQUESTS.LIST.COLUMNS.DATE' | translate }}</th>
+        <th scope="col">{{ 'REQUESTS.LIST.COLUMNS.NON_POS_DATA' | translate }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (request of requests(); track request.id) {
+        <tr>
+          <th scope="row">{{ request.id }}</th>
+          <td>{{ request.medicamento }}</td>
+          <td>
+            <span
+              class="badge"
+              [class.text-bg-secondary]="!request.esNoPos"
+              [class.text-bg-warning]="request.esNoPos"
+            >
+              {{ (request.esNoPos ? 'REQUESTS.TYPE.NO_POS' : 'REQUESTS.TYPE.POS') | translate }}
+            </span>
+          </td>
+          <td>
+            <span class="badge text-bg-success">{{
+              'REQUESTS.STATUS.' + request.estado | translate
+            }}</span>
+          </td>
+          <td>{{ request.creadoEn | date: 'dd/MM/yyyy HH:mm' }}</td>
+          <td>
+            @if (request.esNoPos) {
+              <dl class="row small mb-0">
+                <dt class="col-sm-4">{{ 'REQUESTS.LIST.NON_POS.ORDER' | translate }}</dt>
+                <dd class="col-sm-8 mb-1">{{ request.numeroOrden }}</dd>
+                <dt class="col-sm-4">{{ 'REQUESTS.LIST.NON_POS.ADDRESS' | translate }}</dt>
+                <dd class="col-sm-8 mb-1">{{ request.direccion }}</dd>
+                <dt class="col-sm-4">{{ 'REQUESTS.LIST.NON_POS.PHONE' | translate }}</dt>
+                <dd class="col-sm-8 mb-1">{{ request.telefono }}</dd>
+                <dt class="col-sm-4">{{ 'REQUESTS.LIST.NON_POS.EMAIL' | translate }}</dt>
+                <dd class="col-sm-8 mb-0">{{ request.correoElectronico }}</dd>
+              </dl>
+            } @else {
+              <span class="text-muted">{{ 'COMMON.NOT_APPLICABLE' | translate }}</span>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,25 @@
+
+# Node y Angular
+**/node_modules/
+**/.angular/
+**/dist/
+**/coverage/
+
+# .NET
+**/bin/
+**/obj/
+
+# Variables de entorno y secretos
+**/.env
+**/.env.*
+!**/.env.example
+
+# Logs
+*.log
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Archivos temporales de Office
+~$*

@@ -1,0 +1,122 @@
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <app-error-alert [error]="alertError()" />
+
+  @if (medications().length === 0) {
+    <div class="alert alert-info" role="status">
+      {{ 'REQUESTS.CREATE.NO_MEDICATIONS' | translate }}
+    </div>
+  }
+
+  <div class="mb-3">
+    <label for="request-medication" class="form-label">{{
+      'REQUESTS.CREATE.FIELDS.MEDICATION' | translate
+    }}</label>
+    <select
+      id="request-medication"
+      class="form-select"
+      formControlName="medicamentoId"
+      [appInvalidFeedback]="form.controls.medicamentoId"
+    >
+      <option [ngValue]="null">
+        {{ 'REQUESTS.CREATE.FIELDS.MEDICATION_PLACEHOLDER' | translate }}
+      </option>
+      @for (medication of medications(); track medication.id) {
+        <option [ngValue]="medication.id">
+          {{ medication.nombre }} ({{
+            (medication.esPos ? 'REQUESTS.TYPE.POS' : 'REQUESTS.TYPE.NO_POS') | translate
+          }})
+        </option>
+      }
+    </select>
+    <app-field-error [control]="form.controls.medicamentoId" />
+  </div>
+
+  @if (requiresExtraData()) {
+    <fieldset class="border rounded p-3 mb-3">
+      <legend class="h6 float-none w-auto px-2">
+        {{ 'REQUESTS.CREATE.NON_POS_SECTION' | translate }}
+      </legend>
+      <p class="text-muted small">{{ 'REQUESTS.CREATE.NON_POS_NOTICE' | translate }}</p>
+
+      <div class="mb-3">
+        <label for="request-order" class="form-label">{{
+          'REQUESTS.CREATE.FIELDS.ORDER_NUMBER' | translate
+        }}</label>
+        <input
+          id="request-order"
+          type="text"
+          class="form-control"
+          formControlName="numeroOrden"
+          [appInvalidFeedback]="form.controls.numeroOrden"
+        />
+        <app-field-error [control]="form.controls.numeroOrden" />
+      </div>
+
+      <div class="mb-3">
+        <label for="request-address" class="form-label">{{
+          'REQUESTS.CREATE.FIELDS.ADDRESS' | translate
+        }}</label>
+        <input
+          id="request-address"
+          type="text"
+          class="form-control"
+          formControlName="direccion"
+          autocomplete="street-address"
+          [appInvalidFeedback]="form.controls.direccion"
+        />
+        <app-field-error [control]="form.controls.direccion" />
+      </div>
+
+      <div class="row">
+        <div class="col-12 col-md-6 mb-3">
+          <label for="request-phone" class="form-label">{{
+            'REQUESTS.CREATE.FIELDS.PHONE' | translate
+          }}</label>
+          <input
+            id="request-phone"
+            type="tel"
+            inputmode="numeric"
+            class="form-control"
+            formControlName="telefono"
+            autocomplete="tel"
+            [appInvalidFeedback]="form.controls.telefono"
+          />
+          <app-field-error [control]="form.controls.telefono" />
+        </div>
+
+        <div class="col-12 col-md-6 mb-3">
+          <label for="request-email" class="form-label">{{
+            'REQUESTS.CREATE.FIELDS.EMAIL' | translate
+          }}</label>
+          <input
+            id="request-email"
+            type="email"
+            class="form-control"
+            formControlName="correoElectronico"
+            autocomplete="email"
+            [appInvalidFeedback]="form.controls.correoElectronico"
+          />
+          <app-field-error [control]="form.controls.correoElectronico" />
+        </div>
+      </div>
+    </fieldset>
+  }
+
+  <div class="d-flex flex-column flex-sm-row justify-content-end gap-2">
+    <a routerLink="/solicitudes" class="btn btn-outline-secondary">{{
+      'REQUESTS.CREATE.CANCEL' | translate
+    }}</a>
+    <button
+      type="submit"
+      class="btn btn-primary"
+      [disabled]="submitting() || medications().length === 0"
+    >
+      @if (submitting()) {
+        <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+        {{ 'REQUESTS.CREATE.SUBMITTING' | translate }}
+      } @else {
+        {{ 'REQUESTS.CREATE.SUBMIT' | translate }}
+      }
+    </button>
+  </div>
+</form>

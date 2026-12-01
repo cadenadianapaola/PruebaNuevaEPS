@@ -1,0 +1,36 @@
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <app-error-alert [error]="alertError()" />
+
+  <div class="mb-3">
+    <label for="login-email" class="form-label">{{ 'AUTH.FIELDS.EMAIL' | translate }}</label>
+    <input
+      id="login-email"
+      type="email"
+      class="form-control"
+      formControlName="email"
+      autocomplete="email"
+      [appInvalidFeedback]="form.controls.email"
+    />
+    <app-field-error [control]="form.controls.email" />
+  </div>
+
+  <div class="mb-3">
+    <label for="login-password" class="form-label">{{ 'AUTH.FIELDS.PASSWORD' | translate }}</label>
+    <input
+      id="login-password"
+      type="password"
+      class="form-control"
+      formControlName="password"
+      autocomplete="current-password"
+      [appInvalidFeedback]="form.controls.password"
+    />
+    <app-field-error [control]="form.controls.password" />
+  </div>
+
+  <button type="submit" class="btn btn-primary w-100" [disabled]="submitting()">
+    @if (submitting()) {
+      <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+    }
+    {{ 'AUTH.LOGIN.SUBMIT' | translate }}
+  </button>
+</form>

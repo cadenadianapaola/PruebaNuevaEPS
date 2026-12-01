@@ -1,0 +1,20 @@
+<div class="row justify-content-center">
+  <div class="col-12 col-md-8 col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h3 card-title mb-4">{{ 'AUTH.REGISTER.TITLE' | translate }}</h1>
+
+        <app-register-form
+          [submitting]="loading()"
+          [error]="error()"
+          (submitted)="register($event)"
+        />
+
+        <p class="mt-4 mb-0 text-center">
+          {{ 'AUTH.REGISTER.HAVE_ACCOUNT' | translate }}
+          <a routerLink="/login">{{ 'AUTH.REGISTER.GO_LOGIN' | translate }}</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

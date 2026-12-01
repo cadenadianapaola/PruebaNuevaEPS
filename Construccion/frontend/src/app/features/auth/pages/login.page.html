@@ -1,0 +1,25 @@
+<div class="row justify-content-center">
+  <div class="col-12 col-md-8 col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h3 card-title mb-4">{{ 'AUTH.LOGIN.TITLE' | translate }}</h1>
+
+        @if (justRegistered()) {
+          <div class="alert alert-success" role="status">
+            {{ 'AUTH.LOGIN.REGISTERED_SUCCESS' | translate }}
+          </div>
+        }
+        @if (sessionMessage(); as message) {
+          <div class="alert alert-warning" role="alert">{{ message }}</div>
+        }
+
+        <app-login-form [submitting]="loading()" [error]="error()" (submitted)="login($event)" />
+
+        <p class="mt-4 mb-0 text-center">
+          {{ 'AUTH.LOGIN.NO_ACCOUNT' | translate }}
+          <a routerLink="/register">{{ 'AUTH.LOGIN.GO_REGISTER' | translate }}</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

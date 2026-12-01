@@ -1,0 +1,73 @@
+// Selective Bootstrap import: add a module here only when a feature needs it.
+// Bootstrap 5.3 is built on @import, so its deprecation warning is silenced in angular.json.
+$enable-dark-mode: false;
+
+@import 'bootstrap/scss/functions';
+@import 'bootstrap/scss/variables';
+@import 'bootstrap/scss/variables-dark';
+@import 'bootstrap/scss/maps';
+@import 'bootstrap/scss/mixins';
+@import 'bootstrap/scss/utilities';
+
+@import 'bootstrap/scss/root';
+@import 'bootstrap/scss/reboot';
+@import 'bootstrap/scss/type';
+@import 'bootstrap/scss/containers';
+@import 'bootstrap/scss/grid';
+@import 'bootstrap/scss/tables';
+@import 'bootstrap/scss/forms/labels';
+@import 'bootstrap/scss/forms/form-text';
+@import 'bootstrap/scss/forms/form-control';
+@import 'bootstrap/scss/forms/form-select';
+@import 'bootstrap/scss/forms/validation';
+@import 'bootstrap/scss/buttons';
+@import 'bootstrap/scss/nav';
+@import 'bootstrap/scss/navbar';
+@import 'bootstrap/scss/card';
+@import 'bootstrap/scss/pagination';
+@import 'bootstrap/scss/alert';
+@import 'bootstrap/scss/badge';
+@import 'bootstrap/scss/spinners';
+@import 'bootstrap/scss/helpers/color-bg';
+@import 'bootstrap/scss/helpers/visually-hidden';
+
+// Only generate the utility classes the app uses.
+$utilities: map-get-multiple(
+  $utilities,
+  (
+    'align-items',
+    'background-color',
+    'border',
+    'color',
+    'display',
+    'flex',
+    'flex-direction',
+    'flex-grow',
+    'flex-wrap',
+    'float',
+    'font-weight',
+    'gap',
+    'justify-content',
+    'margin',
+    'margin-x',
+    'margin-y',
+    'margin-top',
+    'margin-end',
+    'margin-bottom',
+    'margin-start',
+    'padding',
+    'padding-x',
+    'padding-y',
+    'padding-top',
+    'padding-end',
+    'padding-bottom',
+    'padding-start',
+    'rounded',
+    'shadow',
+    'text-align',
+    'white-space',
+    'width'
+  )
+);
+
+@import 'bootstrap/scss/utilities/api';
